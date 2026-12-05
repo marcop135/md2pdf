@@ -5,6 +5,12 @@
 - **Length:** Keep each bullet on one line, max 120 characters (link URLs do not count toward the cap, only the visible text does).
 - **Links:** Add inline markdown links for related PRs, docs, and external references when they help the reader.
 
+## [2.20.1] - 2026-12-05
+
+### Security
+
+- Patch cross-spawn, DOMPurify and Terser, and refresh compatible dependencies.
+
 ## [2.20.0] - 2026-11-19
 
 ### Added
