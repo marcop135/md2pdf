@@ -9,11 +9,11 @@
 
 ### Changed
 
-- Use a shield for the "Privacy" link and sparkles for the "For agents" link in the desktop toolbar.
-- Classify Workbox Build as a development dependency. It generates the service worker at build time.
-- Show a quarterly report from Markdown input to PDF export with desktop and mobile previews.
-- Update CodeMirror View to 6.44.3, Vite to 8.4.3 and Playwright to 1.66.0.
-- Document the shared Grok Build and Cursor export skill and drop `--force` from the Cursor example.
+- Use a shield for the "Privacy" link and sparkles for the "For agents" link in the desktop toolbar ([#181](https://github.com/marcop135/md2pdf/pull/181), [#179](https://github.com/marcop135/md2pdf/issues/179)).
+- Classify Workbox Build as a development dependency. It generates the service worker at build time ([#182](https://github.com/marcop135/md2pdf/pull/182)).
+- Show a quarterly report from Markdown input to PDF export with desktop and mobile previews ([#180](https://github.com/marcop135/md2pdf/pull/180)).
+- Update CodeMirror View to 6.44.3, Vite to 8.4.3 and Playwright to 1.66.0 ([#182](https://github.com/marcop135/md2pdf/pull/182)).
+- Document the shared Grok Build and Cursor export skill and drop `--force` from the Cursor example ([#180](https://github.com/marcop135/md2pdf/pull/180)).
 
 ## [2.20.1] - 2026-12-05
 
