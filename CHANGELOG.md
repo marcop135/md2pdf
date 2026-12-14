@@ -9,6 +9,7 @@
 
 ### Changed
 
+- Use a shield for the "Privacy" link and sparkles for the "For agents" link in the desktop toolbar.
 - Show a quarterly report from Markdown input to PDF export with desktop and mobile previews.
 - Document the shared Grok Build and Cursor export skill and drop `--force` from the Cursor example.
 

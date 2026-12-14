@@ -5,8 +5,7 @@ import {
   FileEarmarkPdfFill,
   Github,
   MoonFill,
-  Robot,
-  ShieldLock,
+  Stars,
   SunFill,
 } from 'react-bootstrap-icons';
 import { useProvided } from 'nonaction';
@@ -180,7 +179,10 @@ const Header = ({ className }) => {
           aria-label="Privacy"
           title="Privacy"
         >
-          <ShieldLock size={18} aria-hidden />
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.5 21 6v5c0 5-3.7 8.5-9 11-5.3-2.5-9-6-9-11V6Z" />
+            <path d="m8 11.8 2.7 2.7L16 9.2" />
+          </svg>
         </a>
         <a
           className="button agents-link icon-only"
@@ -190,7 +192,7 @@ const Header = ({ className }) => {
           aria-label="For agents"
           title="For agents"
         >
-          <Robot size={18} aria-hidden />
+          <Stars size={18} aria-hidden />
         </a>
         <a
           className="button github-link icon-only"
@@ -366,6 +368,16 @@ export default styled(Header)`
 
       svg {
         flex-shrink: 0;
+      }
+
+      &.privacy-link svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
       }
 
       .label-short {
