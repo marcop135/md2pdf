@@ -11,34 +11,56 @@ You have a Markdown file and need a PDF: a report, a CV, meeting notes. Open the
 
 **Live app: [md2pdf.marcopontili.com](https://md2pdf.marcopontili.com)**
 
+## Example: Convert a quarterly report to PDF
+
+Paste this excerpt from the report shown below into the editor. Use `#` for the title, `##` for a section heading and `|` to separate table columns.
+
+```markdown
+# Quarterly report
+
+**Markdown to PDF** renders GitHub-flavored Markdown in your browser and prints it to PDF. Nothing is uploaded.
+
+## Highlights
+
+| Area    | Status  | Owner |
+| ------- | ------- | ----- |
+| Editor  | Shipped | Ana   |
+| Preview | Shipped | Luca  |
+| Export  | Beta    | Mia   |
+```
+
+The preview updates as you type. On desktop it appears beside the editor. On mobile, tap **Preview**.
+
+Choose **Export to .pdf**, then **Save as PDF** in the print dialog. The first heading supplies the suggested filename.
+
+To use your own document, drag a `.md` or `.mmd` file into the editor or use the import button. The file size limit is 2 MB.
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/readme/desktop-dark.png">
-    <img alt="Desktop: editor and live preview with a table, task list, code block, and Mermaid diagram" src="docs/readme/desktop-light.png" width="73%">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/mobile-dark.png">
-    <img alt="Mobile: the same document on a phone, Preview tab, with Import, Export, theme and GitHub in the toolbar" src="docs/readme/mobile-light.png" width="21%">
+    <img alt="Desktop: editor and live preview with a table, task list, code block, and Mermaid diagram" src="docs/readme/desktop-light.png" width="100%">
   </picture>
 </p>
 
-<p align="center"><strong>Desktop</strong> (left) · <strong>Mobile</strong> (right)</p>
+<p align="center">Desktop: Markdown and the quarterly report preview side by side</p>
 
-## How it works
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/readme/mobile-dark.png">
+    <img alt="Mobile: the same document on a phone, Preview tab, with Import, Export, theme and GitHub in the toolbar" src="docs/readme/mobile-light.png" width="390">
+  </picture>
+</p>
 
-1. Type or paste Markdown, or import a `.md` or `.mmd` file (button or drag and drop, up to 2 MB).
-2. Watch the preview render as you type, styled like GitHub.
-3. Click **Export to .pdf** and choose **Save as PDF** in the print dialog. The file is named after the document's first heading.
+<p align="center">Mobile: the same report in the Preview tab</p>
 
-On small screens the editor and preview become two tabs. The app follows your system theme, or pick light or dark from the toolbar.
+## Features
 
-## What it renders
-
+- **Themes:** Follow the system theme or choose light or dark from the toolbar.
 - **GitHub-flavored Markdown**: tables, task lists, footnotes, and syntax-highlighted code.
 - **Mermaid diagrams** from fenced `mermaid` code blocks.
 - **Layout control** through allow-listed inline HTML and `<style>` blocks, for CVs and reports.
 - **Installable and offline** as a PWA after the first visit.
-- **Agent bridge**: coding agents drive the app through `window.md2pdf` ([docs](docs/agent-surface.md)).
+- **Agent bridge**: Claude Code, Codex, Grok Build, and Cursor can use [`md2pdf-export`](docs/agent-surface.md) with a browser connection to export PDFs through `window.md2pdf`.
 
 ## Privacy
 
