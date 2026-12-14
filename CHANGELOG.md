@@ -5,6 +5,13 @@
 - **Length:** Keep each bullet on one line, max 120 characters (link URLs do not count toward the cap, only the visible text does).
 - **Links:** Add inline markdown links for related PRs, docs, and external references when they help the reader.
 
+## [Unreleased]
+
+### Changed
+
+- Show a quarterly report from Markdown input to PDF export with desktop and mobile previews.
+- Document the shared Grok Build and Cursor export skill and drop `--force` from the Cursor example.
+
 ## [2.20.1] - 2026-12-05
 
 ### Security
