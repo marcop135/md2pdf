@@ -5,6 +5,16 @@
 - **Length:** Keep each bullet on one line, max 120 characters (link URLs do not count toward the cap, only the visible text does).
 - **Links:** Add inline markdown links for related PRs, docs, and external references when they help the reader.
 
+## [2.20.2] - 2026-12-14
+
+### Changed
+
+- Use a shield for the "Privacy" link and sparkles for the "For agents" link in the desktop toolbar.
+- Classify Workbox Build as a development dependency. It generates the service worker at build time.
+- Show a quarterly report from Markdown input to PDF export with desktop and mobile previews.
+- Update CodeMirror View to 6.44.3, Vite to 8.4.3 and Playwright to 1.66.0.
+- Document the shared Grok Build and Cursor export skill and drop `--force` from the Cursor example.
+
 ## [2.20.1] - 2026-12-05
 
 ### Security

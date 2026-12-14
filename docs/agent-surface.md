@@ -12,7 +12,7 @@ There is no hosted API: conversion always runs in the browser.
    - `window.md2pdf.exportPdf()` opens the print dialog.
    - `window.md2pdf.prepareExport()`, then the Chrome DevTools Protocol `Page.printToPDF` with `printBackground: true` and `preferCSSPageSize: true`, saves a file without a dialog. Agents should use this path.
 
-Entry points for agents: [`/llms.txt`](https://md2pdf.marcopontili.com/llms.txt) and [`/for-agents.html`](https://md2pdf.marcopontili.com/for-agents.html). The export skill is [`.claude/skills/md2pdf-export/SKILL.md`](../.claude/skills/md2pdf-export/SKILL.md), copied byte for byte to [`.agents/skills/md2pdf-export/SKILL.md`](../.agents/skills/md2pdf-export/SKILL.md).
+Start at [`/llms.txt`](https://md2pdf.marcopontili.com/llms.txt) or [`/for-agents.html`](https://md2pdf.marcopontili.com/for-agents.html). Claude Code, Codex, Grok Build, and Cursor share [md2pdf-export](../.claude/skills/md2pdf-export/SKILL.md) through `.claude/skills/` and its link under `.agents/skills/`.
 
 ## `window.md2pdf`
 

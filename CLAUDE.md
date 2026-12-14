@@ -76,7 +76,7 @@ The app uses **`system-ui, sans-serif`** globally (set in [`src/App/index.js`](s
 
 The brand banner is one `<picture>` (dark `<source>` with `prefers-color-scheme`, light `<img>` fallback) inside `<a href="https://md2pdf.marcopontili.com">`. Never link a `#gh-*-mode-only` markdown image pair: GitHub then shows both banners.
 
-Product screenshots sit under the live app link as one centered desktop + phone row: two `<picture>` elements with `prefers-color-scheme` sources and `width="73%"` / `width="21%"` (same pattern as draw), then a caption line `<strong>Desktop</strong> (left) · <strong>Mobile</strong> (right)`. Paths: `docs/readme/desktop-{light,dark}.png` and `docs/readme/mobile-{light,dark}.png` (single Preview-tab phone frame). Recapture with `npm run readme:screenshots` while `npm start` runs (demo document lives in `scripts/readme-screenshots.mjs`). npm scripts for contributors live in [`docs/commands.md`](docs/commands.md); the README Development section links there.
+Place screenshots after the quarterly report instructions. Give each `<picture>` its own centered row and caption: desktop at `width="100%"`, then mobile at `width="390"`. Use `prefers-color-scheme` to select the dark image. Run `npm run readme:screenshots` while `npm start` runs to refresh both themes in `docs/readme/`. Keep the example in sync with `scripts/readme-screenshots.mjs`. See [commands](docs/commands.md).
 
 ## Brand images (README, og:image, GitHub social)
 

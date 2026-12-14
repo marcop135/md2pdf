@@ -4,8 +4,6 @@ Entry point for AI agents in this repository. Detailed maintainer rules live in 
 
 **Live agent surface:** coding agents drive https://md2pdf.marcopontili.com via Playwriter and `window.md2pdf`. Start at [`/llms.txt`](https://md2pdf.marcopontili.com/llms.txt) or [`/for-agents.html`](https://md2pdf.marcopontili.com/for-agents.html). Maintainer contract: [`docs/agent-surface.md`](docs/agent-surface.md). Skill: [`.claude/skills/md2pdf-export/SKILL.md`](.claude/skills/md2pdf-export/SKILL.md) and [`.agents/skills/md2pdf-export/SKILL.md`](.agents/skills/md2pdf-export/SKILL.md) (same bytes).
 
-**Cursor CLI:** [Official docs](https://cursor.com/docs/cli/overview). Run headless from the repo root with this file and `CLAUDE.md` in context.
-
 ## Stack
 
 Client-only **React 19 + Vite PWA**. Markdown renders via `react-markdown`, `remark-gfm`, `rehype-raw`, `rehype-sanitize` (sanitize last). PDF export uses the browser print dialog; no backend.
@@ -37,7 +35,6 @@ Run `npm test` before pushing; run `npm run build` for UI-touching changes.
 - Reorder or remove `rehype-sanitize` in the markdown pipeline.
 - Include agent attribution in commit messages (`Co-authored-by: Cursor`, etc.).
 
-## Cursor CLI
+## Grok Build and Cursor
 
-- Model: Composer 2.5 standard (`maxMode: false`).
-- Headless: `agent -p --force` from repo root with this file in context.
+From the repository root, run `grok -p "<prompt>"` for Grok Build or `agent -p "<prompt>"` for Cursor. Both read `AGENTS.md`. Use the model and permissions configured in the client.
