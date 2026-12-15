@@ -9,11 +9,15 @@
 
 ### Added
 
-- Add [agent skills](docs/agent-surface.md#skills) to import files in a new tab and check diagrams and images before printing ([#185](https://github.com/marcop135/md2pdf/issues/185)).
+- Add [agent skills](docs/agent-surface.md#skills) to import files in a new tab and check diagrams and images before printing ([#189](https://github.com/marcop135/md2pdf/pull/189), [#185](https://github.com/marcop135/md2pdf/issues/185)).
 
 ### Fixed
 
-- Keep open drafts intact and save same-name PDFs separately in the [export skill](.claude/skills/md2pdf-export/SKILL.md) ([#185](https://github.com/marcop135/md2pdf/issues/185)).
+- Prevent [agent exports](.claude/skills/md2pdf-export/SKILL.md) from replacing open drafts or overwriting PDFs with the same name ([#189](https://github.com/marcop135/md2pdf/pull/189), [#185](https://github.com/marcop135/md2pdf/issues/185)).
+
+### Security
+
+- Keep document headings, temporary print URLs and referrers out of editor analytics ([#186](https://github.com/marcop135/md2pdf/issues/186)).
 
 ## [2.20.2] - 2026-12-14
 

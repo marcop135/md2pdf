@@ -43,6 +43,6 @@ Choose a workflow from the skills index: `md2pdf-import` for local files, `md2pd
 ## Notes
 
 - No accounts, API keys, OAuth, or hosted MCP.
-- Conversion runs in the browser. Print preparation can put a heading in the title and URL. Analytics can record paths.
+- Conversion runs in the browser. Print preparation can temporarily change the title and URL. Editor analytics use fixed values, not the heading.
 - Canonical URL: https://md2pdf.marcopontili.com/
 - Discovery paths are allowed for general crawlers. Named bot rules in `robots.txt` can override them.

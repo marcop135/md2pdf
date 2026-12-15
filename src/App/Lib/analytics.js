@@ -1,16 +1,34 @@
-// Event names pushed to the Matomo Tag Manager data layer (public/matomo.js).
-// The container maps each name to a Matomo event. Only the name is sent,
-// never document text, headings or file names.
-export const APP_EVENTS = {
-  export: 'md2pdf_export',
-  import: 'md2pdf_import',
-};
+export const APP_EVENTS = Object.freeze({ import: 'import', export: 'export' });
 
-export const trackAppEvent = (name) => {
+const editor = 'https://md2pdf.marcopontili.com/';
+
+// Print preparation changes both location and document.title. Never read either
+// for tracking, including on a reload of a temporary print URL.
+function send(event) {
   try {
-    window._mtm = window._mtm || [];
-    window._mtm.push({ event: name });
+    if (
+      window.location.origin !== new URL(editor).origin ||
+      navigator.doNotTrack === '1' ||
+      window.doNotTrack === '1' ||
+      navigator.globalPrivacyControl ||
+      navigator.onLine === false
+    ) return;
+
+    const body = new URLSearchParams({
+      idsite: '4', rec: '1', apiv: '1', url: editor,
+      action_name: 'Markdown to PDF', ...event,
+    });
+    void fetch('https://mt.marcopontili.com/m/', {
+      method: 'POST', mode: 'no-cors', credentials: 'omit',
+      referrerPolicy: 'no-referrer', keepalive: true, body,
+    }).catch(() => {});
   } catch {
-    // Analytics must never break the app.
+    // A blocked tracker must not interrupt editing or printing.
   }
-};
+}
+
+export const trackEditorView = () => send();
+
+export function trackAppEvent(name) {
+  if (Object.values(APP_EVENTS).includes(name)) send({ e_c: 'App', e_a: name });
+}
