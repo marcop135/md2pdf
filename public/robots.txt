@@ -8,6 +8,9 @@
 # without opening the editor UI to crawlers. Start at /llms.txt.
 
 User-agent: *
+User-agent: ChatGPT-User
+User-agent: Claude-User
+User-agent: Perplexity-User
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Disallow: /
 Allow: /llms.txt
@@ -75,9 +78,6 @@ Disallow: /
 User-agent: GPTBot
 Disallow: /
 
-User-agent: ChatGPT-User
-Disallow: /
-
 User-agent: OAI-SearchBot
 Disallow: /
 
@@ -90,13 +90,13 @@ Disallow: /
 User-agent: Claude-Web
 Disallow: /
 
+User-agent: Claude-SearchBot
+Disallow: /
+
 User-agent: ClaudeBot
 Disallow: /
 
 User-agent: PerplexityBot
-Disallow: /
-
-User-agent: Perplexity-User
 Disallow: /
 
 User-agent: cohere-ai

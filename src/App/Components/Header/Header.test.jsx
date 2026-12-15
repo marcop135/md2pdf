@@ -1,15 +1,24 @@
 import React, { act } from 'react';
+import { vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
-import { Provider } from 'nonaction';
+import { Provider, useProvided } from 'nonaction';
 import { TextContainer } from '../../Container';
 import { ThemeProvider } from '../../Theme';
 import Header from './index.js';
 
-const renderHeader = () =>
+import Preview from '../Markdown/Previewer/Preview.js';
+
+function TestPreview() {
+  const [source] = useProvided(TextContainer);
+  return <div className="preview markdown-body"><Preview source={source} /></div>;
+}
+
+const renderHeader = (withPreview = false) =>
   render(
     <ThemeProvider>
       <Provider inject={[TextContainer]}>
         <Header />
+        {withPreview && <TestPreview />}
       </Provider>
     </ThemeProvider>,
   );
@@ -52,7 +61,8 @@ test('<Header /> separates the link group from the in-app controls', () => {
 });
 
 test('<Header /> prepareExport drops a stale print title when the document has no heading', async () => {
-  renderHeader();
+  renderHeader(true);
+  document.title = 'Markdown to PDF';
   await waitFor(() => {
     if (!window.md2pdf) throw new Error('bridge missing');
   });
@@ -66,6 +76,30 @@ test('<Header /> prepareExport drops a stale print title when the document has n
   });
   await window.md2pdf.prepareExport();
   expect(document.title).toBe('Markdown to PDF');
+});
+
+test('a print shortcut during an update waits for the new heading', async () => {
+  renderHeader(true);
+  const print = vi.spyOn(window, 'print').mockImplementation(() => {
+    window.dispatchEvent(new Event('beforeprint'));
+  });
+  try {
+    const shortcut = new KeyboardEvent('keydown', {
+      key: 'p', ctrlKey: true, cancelable: true,
+    });
+    act(() => {
+      window.md2pdf.setMarkdown('~~~\n# Wrong\n~~~\n\n東京 &amp; C#\n---');
+      window.dispatchEvent(shortcut);
+    });
+    expect(shortcut.defaultPrevented).toBe(true);
+    await waitFor(() => expect(print).toHaveBeenCalledTimes(1));
+    window.dispatchEvent(new Event('focus'));
+    expect(document.title).toBe('東京 & C#');
+    window.dispatchEvent(new Event('afterprint'));
+    expect(document.title).toBe('Markdown to PDF');
+  } finally {
+    print.mockRestore();
+  }
 });
 
 test('<Header /> keeps the brand title in the DOM', () => {

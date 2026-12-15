@@ -5,15 +5,36 @@
 - **Length:** Keep each bullet on one line, max 120 characters (link URLs do not count toward the cap, only the visible text does).
 - **Links:** Add inline markdown links for related PRs, docs, and external references when they help the reader.
 
+## [2.21.0] - 2026-12-15
+
+### Added
+
+- Add [agent skills](docs/agent-surface.md#skills) to import files in a new tab and check diagrams and images before printing ([#189](https://github.com/marcop135/md2pdf/pull/189), [#185](https://github.com/marcop135/md2pdf/issues/185)).
+- Count skill outcomes in Matomo without collecting document content or error messages ([#192](https://github.com/marcop135/md2pdf/pull/192), [#187](https://github.com/marcop135/md2pdf/issues/187)).
+
+### Changed
+
+- Allow user-directed AI assistants to read discovery files while keeping the editor off limits to crawlers ([#193](https://github.com/marcop135/md2pdf/pull/193), [#188](https://github.com/marcop135/md2pdf/issues/188)).
+- Simplify [For agents](public/for-agents.html) with a quick start, skill links and examples for browser automation ([#193](https://github.com/marcop135/md2pdf/pull/193), [#188](https://github.com/marcop135/md2pdf/issues/188)).
+
+### Fixed
+
+- Use the first rendered heading for [PDF filenames](docs/print-filename.md) and keep it available while the print dialog is open ([#194](https://github.com/marcop135/md2pdf/pull/194), [#190](https://github.com/marcop135/md2pdf/issues/190)).
+- Prevent [agent exports](.claude/skills/md2pdf-export/SKILL.md) from replacing open drafts or overwriting PDFs with the same name ([#189](https://github.com/marcop135/md2pdf/pull/189), [#185](https://github.com/marcop135/md2pdf/issues/185)).
+
+### Security
+
+- Keep document headings, temporary print URLs and referrers out of editor analytics ([#191](https://github.com/marcop135/md2pdf/pull/191), [#186](https://github.com/marcop135/md2pdf/issues/186)).
+
 ## [2.20.2] - 2026-12-14
 
 ### Changed
 
-- Use a shield for the "Privacy" link and sparkles for the "For agents" link in the desktop toolbar.
-- Classify Workbox Build as a development dependency. It generates the service worker at build time.
-- Show a quarterly report from Markdown input to PDF export with desktop and mobile previews.
-- Update CodeMirror View to 6.44.3, Vite to 8.4.3 and Playwright to 1.66.0.
-- Document the shared Grok Build and Cursor export skill and drop `--force` from the Cursor example.
+- Use a shield for the "Privacy" link and sparkles for the "For agents" link in the desktop toolbar ([#181](https://github.com/marcop135/md2pdf/pull/181), [#179](https://github.com/marcop135/md2pdf/issues/179)).
+- Classify Workbox Build as a development dependency. It generates the service worker at build time ([#182](https://github.com/marcop135/md2pdf/pull/182)).
+- Show a quarterly report from Markdown input to PDF export with desktop and mobile previews ([#180](https://github.com/marcop135/md2pdf/pull/180)).
+- Update CodeMirror View to 6.44.3, Vite to 8.4.3 and Playwright to 1.66.0 ([#182](https://github.com/marcop135/md2pdf/pull/182)).
+- Document the shared Grok Build and Cursor export skill and drop `--force` from the Cursor example ([#180](https://github.com/marcop135/md2pdf/pull/180)).
 
 ## [2.20.1] - 2026-12-05
 

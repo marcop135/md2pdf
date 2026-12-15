@@ -1,7 +1,10 @@
+import React from 'react';
+import { render } from '@testing-library/react';
+import Preview from '../Components/Markdown/Previewer/Preview.js';
 import { describe, expect, test } from 'vitest';
 import {
   DEFAULT_TITLE,
-  extractHeading,
+  extractHeading as readHeading,
   sanitizeForFilename,
   toFilenameSlug,
 } from './printTitle.js';
@@ -28,6 +31,19 @@ describe('sanitizeForFilename', () => {
 });
 
 describe('extractHeading', () => {
+  const extractHeading = (source) =>
+    readHeading(render(React.createElement(Preview, { source })).container);
+
+  test.each([
+    ['Quarterly report\n---', 'Quarterly report'],
+    ['~~~js\n# comment\n~~~\n# Quarterly report', 'Quarterly report'],
+    ['# C#', 'C#'],
+    ['# Report &amp; Review', 'Report & Review'],
+    ['# 東京 café', '東京 café'],
+    ['# ![Logo](logo.png) Report', 'Logo Report'],
+  ])('uses the rendered heading in %s', (source, expected) => {
+    expect(extractHeading(source)).toBe(expected);
+  });
   test('returns ATX h1', () => {
     expect(extractHeading('# Hello world')).toBe('Hello world');
   });
@@ -92,8 +108,6 @@ describe('extractHeading', () => {
   });
 
   test('does not match heading inside fenced code block heuristics', () => {
-    // Conservative: we still match '#' anywhere; ensure leading whitespace cap.
-    // Indented by 4+ spaces (code block) should not match ATX.
     expect(extractHeading('    # not a heading\n\n# Real one')).toBe(
       'Real one',
     );
@@ -113,8 +127,9 @@ describe('toFilenameSlug', () => {
     expect(toFilenameSlug('  --weird-- ')).toBe('weird');
   });
 
-  test('transliterates accented characters to ASCII', () => {
-    expect(toFilenameSlug('Café Résumé')).toBe('Cafe-Resume');
+  test('preserves Unicode in path hints', () => {
+    expect(toFilenameSlug('東京')).toBe('東京');
+    expect(toFilenameSlug('Café Résumé')).toBe('Café-Résumé');
   });
 
   test('caps the length so the URL path stays short', () => {

@@ -1,16 +1,11 @@
 export const DEFAULT_TITLE = 'Markdown to PDF';
 
-// ASCII path slug for Firefox Android URL-based PDF naming. Collapses non-
-// alphanumeric runs to hyphens and caps length so the throwaway print path
-// stays short. See docs/print-filename.md.
+// Keep non-Latin headings usable in browsers that name files from the path.
 export const toFilenameSlug = (raw) =>
-  (raw ?? '')
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^A-Za-z0-9]+/g, '-')
-    .replace(/^-+/, '')
+  Array.from((raw ?? '').normalize('NFC').replace(/[^\p{L}\p{N}\p{M}]+/gu, '-'))
     .slice(0, 100)
-    .replace(/-+$/, '');
+    .join('')
+    .replace(/^-|-$/g, '');
 
 export const sanitizeForFilename = (raw) =>
   (raw ?? '')
@@ -18,35 +13,41 @@ export const sanitizeForFilename = (raw) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-const stripInlineMarkdown = (text) =>
-  text
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    // Underscores only mark emphasis when not intraword (CommonMark), so the
-    // boundary guards keep snake_case identifiers in headings intact.
-    .replace(/(^|[^\w])__([^_]+)__(?!\w)/g, '$1$2')
-    .replace(/(^|[^\w])_([^_]+)_(?!\w)/g, '$1$2')
-    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-    .replace(/<\/?[^>]+>/g, '');
+// The editor updates before React commits the deferred, lazy-loaded preview.
+// Keep the source in memory only, never on a DOM attribute.
+let renderedSource;
+const waiters = new Set();
 
-const ATX = /^[ \t]{0,3}#{1,6}[ \t]+(.+?)[ \t]*#*[ \t]*$/m;
-const SETEXT = /^[ \t]{0,3}([^\n]+?)[ \t]*\n[ \t]{0,3}=+[ \t]*$/m;
-const HTML_HEADING = /<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/i;
+export function commitPreview(source) {
+  renderedSource = source;
+  for (const notify of waiters) notify();
+  return () => { renderedSource = undefined; };
+}
 
-export const extractHeading = (markdown) => {
-  if (typeof markdown !== 'string' || markdown.length === 0) return '';
+export const isPreviewCurrent = (source) => renderedSource === source;
 
-  const candidates = [];
-  const atx = markdown.match(ATX);
-  if (atx) candidates.push({ index: atx.index, text: atx[1] });
-  const setext = markdown.match(SETEXT);
-  if (setext) candidates.push({ index: setext.index, text: setext[1] });
-  const html = markdown.match(HTML_HEADING);
-  if (html) candidates.push({ index: html.index, text: html[1] });
+export function waitForPreview(source) {
+  if (renderedSource === source) return Promise.resolve();
+  return new Promise((resolve, reject) => {
+    const ready = () => {
+      if (renderedSource !== source) return;
+      clearTimeout(timer);
+      waiters.delete(ready);
+      resolve();
+    };
+    const timer = setTimeout(() => {
+      waiters.delete(ready);
+      reject(new Error('Preview did not finish rendering'));
+    }, 10000);
+    waiters.add(ready);
+  });
+}
 
-  if (candidates.length === 0) return '';
-  candidates.sort((a, b) => a.index - b.index);
-  return sanitizeForFilename(stripInlineMarkdown(candidates[0].text));
-};
+export function extractHeading(preview) {
+  const heading = preview?.querySelector('h1,h2,h3,h4,h5,h6');
+  if (!heading) return '';
+  const copy = heading.cloneNode(true);
+  for (const img of copy.querySelectorAll('img')) img.replaceWith(img.alt);
+  for (const br of copy.querySelectorAll('br')) br.replaceWith(' ');
+  return sanitizeForFilename(copy.textContent);
+}

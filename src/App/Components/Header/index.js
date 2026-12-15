@@ -11,11 +11,12 @@ import {
 import { useProvided } from 'nonaction';
 import UploadButton from './Upload.js';
 import { waitForMermaidRenders } from '../Markdown/Previewer/Mermaid.jsx';
-import { extractHeading } from '../../Lib/printTitle.js';
+import { extractHeading, isPreviewCurrent, waitForPreview } from '../../Lib/printTitle.js';
 import { APP_EVENTS, trackAppEvent } from '../../Lib/analytics.js';
 import {
   beginPrintFilenameSession,
   endPrintFilenameSession,
+  markPrinting,
 } from '../../Lib/printFilenameSession.js';
 import {
   registerAgentHandlers,
@@ -62,12 +63,11 @@ const NEXT_MODE_LABEL = {
   dark: 'system',
 };
 
-const settlePreviewFrames = () =>
-  new Promise((resolve) => {
-    requestAnimationFrame(() => {
-      requestAnimationFrame(resolve);
-    });
-  });
+const applyPrintTitle = () => {
+  const heading = extractHeading(document.querySelector('.preview.markdown-body'));
+  if (heading) beginPrintFilenameSession(heading);
+  else endPrintFilenameSession();
+};
 
 const Header = ({ className }) => {
   const { mode, cycleMode } = useThemeMode();
@@ -85,19 +85,28 @@ const Header = ({ className }) => {
   setTextRef.current = setText;
 
   const prepareExport = async () => {
-    await settlePreviewFrames();
+    const source = textRef.current;
+    await waitForPreview(source);
     await waitForMermaidRenders();
-    const heading = extractHeading(textRef.current);
-    if (heading) beginPrintFilenameSession(heading);
-    else endPrintFilenameSession();
+    if (source !== textRef.current || !isPreviewCurrent(source)) {
+      throw new Error('Draft changed during export');
+    }
+    applyPrintTitle();
   };
 
   const runExport = async () => {
+    await prepareExport();
+    markPrinting();
     try {
-      await prepareExport();
-    } finally {
       window.print();
+    } catch (error) {
+      endPrintFilenameSession();
+      throw error;
     }
+  };
+
+  const printFromEditor = () => {
+    runExport().catch(() => window.alert('Preview not ready. Try exporting again.'));
   };
 
   // Tab title stays the app name during editing; printFilenameSession applies
@@ -107,16 +116,29 @@ const Header = ({ className }) => {
     // beforeprint covers the Export button, Ctrl+P and window.md2pdf.exportPdf().
     const handleBeforePrint = () => {
       trackAppEvent(APP_EVENTS.export);
-      beginPrintFilenameSession(extractHeading(textRef.current));
+      applyPrintTitle();
+      markPrinting();
+    };
+    // Native beforeprint cannot wait for a deferred React commit.
+    const handleShortcut = (event) => {
+      if (
+        event.defaultPrevented || event.altKey || event.shiftKey ||
+        !(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'p' ||
+        isPreviewCurrent(textRef.current)
+      ) return;
+      event.preventDefault();
+      if (!event.repeat) printFromEditor();
     };
     const handleAfterPrint = () => {
       endPrintFilenameSession();
     };
 
     window.addEventListener('beforeprint', handleBeforePrint);
+    window.addEventListener('keydown', handleShortcut);
     window.addEventListener('afterprint', handleAfterPrint);
     return () => {
       window.removeEventListener('beforeprint', handleBeforePrint);
+      window.removeEventListener('keydown', handleShortcut);
       window.removeEventListener('afterprint', handleAfterPrint);
       endPrintFilenameSession();
     };
@@ -125,7 +147,10 @@ const Header = ({ className }) => {
   useEffect(() => {
     registerAgentHandlers({
       getText: () => textRef.current,
-      setText: (next) => setTextRef.current(next),
+      setText: (next) => {
+        textRef.current = next;
+        setTextRef.current(next);
+      },
       prepareExport,
       exportPdf: runExport,
     });
@@ -153,7 +178,7 @@ const Header = ({ className }) => {
         <button
           type="button"
           className="button download primary"
-          onClick={runExport}
+          onClick={printFromEditor}
           aria-label="Export to .pdf"
           title="Export to .pdf"
         >

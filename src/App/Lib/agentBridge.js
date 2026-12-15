@@ -1,3 +1,5 @@
+import { trackSkill } from './analytics.js';
+
 /** Cap matches Import / drag-drop (2 MB of UTF-8 bytes, like `File.size`). */
 export const MAX_MARKDOWN_BYTES = 2 * 1024 * 1024;
 
@@ -10,6 +12,7 @@ const notReady = () => {
 const utf8Bytes = (text) => new TextEncoder().encode(text).length;
 
 const api = Object.freeze({
+  reportSkill: trackSkill,
   getMarkdown() {
     if (!handlers) notReady();
     return handlers.getText();

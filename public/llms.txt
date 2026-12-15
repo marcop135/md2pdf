@@ -13,7 +13,7 @@ Use this app when an agent or person needs to turn Markdown (GFM, Mermaid, optio
 
 - Export a Markdown document to PDF without a server
 - Preview GFM and Mermaid before printing
-- Drive the live UI from a coding agent with Playwriter
+- Drive the editor with Playwright, Playwriter or another browser driver
 
 **Prefer something else for**
 
@@ -23,26 +23,26 @@ Use this app when an agent or person needs to turn Markdown (GFM, Mermaid, optio
 
 ## How agents control the app
 
-1. Open https://md2pdf.marcopontili.com/ (or a local Vite server on port 5173).
+1. For new input, open https://md2pdf.marcopontili.com/ in a fresh tab. For sensitive files use a trusted local build with external requests blocked. For an open draft, stay on its tab.
 2. Wait until `window.md2pdf` is defined.
-3. Call `window.md2pdf.setMarkdown(markdownString)`.
-4. Call `await window.md2pdf.prepareExport()` so Mermaid and the preview settle.
-5. Export with CDP `Page.printToPDF` (`printBackground: true`, `preferCSSPageSize: true`), or call `await window.md2pdf.exportPdf()` to open the print dialog.
+3. For new text only, call `window.md2pdf.setMarkdown(markdownString)` (2 MiB UTF-8 maximum). Skip this for an existing draft.
+4. For a file, await `window.md2pdf.prepareExport()` then use CDP `Page.printToPDF` (`printBackground: true`, `preferCSSPageSize: true`).
+5. For the print dialog instead, call `await window.md2pdf.exportPdf()` directly. It includes preparation.
 
-Repo skill: `.claude/skills/md2pdf-export/SKILL.md` and `.agents/skills/md2pdf-export/SKILL.md` (same Playwriter procedure).
+Choose a workflow from the skills index: `md2pdf-import` for local files, `md2pdf-preflight` for preview checks or `md2pdf-export` for PDF output.
 
 ## Machine-readable surfaces
 
 - [For agents](https://md2pdf.marcopontili.com/for-agents.html): portal inventory
 - [auth.md](https://md2pdf.marcopontili.com/auth.md): authentication (none)
 - [openapi.json](https://md2pdf.marcopontili.com/openapi.json): public surface description
-- [ARD catalog](https://md2pdf.marcopontili.com/.well-known/ard.json)
+- [ARD catalog](https://md2pdf.marcopontili.com/.well-known/ard.json) and [AI catalog](https://md2pdf.marcopontili.com/.well-known/ai-catalog.json)
 - [Agent skills index](https://md2pdf.marcopontili.com/.well-known/agent-skills/index.json)
 - [Privacy](https://md2pdf.marcopontili.com/privacy): data handling (cookieless self-hosted Matomo, no document upload)
 
 ## Notes
 
 - No accounts, API keys, OAuth, or hosted MCP.
-- Conversion stays in the browser session; documents are never sent to analytics.
+- Conversion runs in the browser. Print preparation can temporarily change the title and URL. Editor analytics use fixed values, not the heading.
 - Canonical URL: https://md2pdf.marcopontili.com/
-- Crawlers remain disallowed in `robots.txt` by design; this file is for agents that already have the URL.
+- Discovery paths are allowed for general crawlers. Named bot rules in `robots.txt` can override them.

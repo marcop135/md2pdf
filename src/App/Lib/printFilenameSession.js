@@ -62,26 +62,27 @@ export const beginPrintFilenameSession = (heading) => {
 
     observer?.disconnect();
     window.removeEventListener('afterprint', end);
-    window.removeEventListener('focus', end);
-    document.removeEventListener('visibilitychange', onVisible);
+    window.removeEventListener('pointerdown', end, true);
+    window.removeEventListener('keydown', end, true);
     if (safetyTimer !== null) window.clearTimeout(safetyTimer);
 
     setTitleText(originalTitle || DEFAULT_TITLE);
     window.history.replaceState(null, '', originalUrl);
   };
 
-  const onVisible = () => {
-    if (document.visibilityState === 'visible') end();
-  };
-
   const observer = installTitleGuard(heading);
   window.addEventListener('afterprint', end);
-  window.addEventListener('focus', end);
-  document.addEventListener('visibilitychange', onVisible);
+  window.addEventListener('pointerdown', end, true);
+  window.addEventListener('keydown', end, true);
   const safetyTimer = window.setTimeout(end, SAFETY_TIMEOUT_MS);
 
-  activeSession = { end, heading };
+  activeSession = { end, heading, safetyTimer };
   return true;
+};
+
+// The timer bounds preparation only. A native save sheet can stay open longer.
+export const markPrinting = () => {
+  if (activeSession) window.clearTimeout(activeSession.safetyTimer);
 };
 
 /** End the active print filename session and restore title/URL. Idempotent. */

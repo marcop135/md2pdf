@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Markdown to PDF",
-    "version": "2.20.2",
+    "version": "2.21.0",
     "summary": "Client-only Markdown to PDF in the browser",
-    "description": "There is no remote conversion HTTP API. Agents load https://md2pdf.marcopontili.com/ and drive window.md2pdf via Playwriter (or equivalent browser automation). See /llms.txt and /for-agents.html.",
+    "description": "Browser automation uses window.md2pdf in the editor. These GET paths describe discovery files, not a conversion endpoint.",
     "contact": {
       "name": "Marco Pontili",
       "url": "https://github.com/marcop135/md2pdf"
@@ -86,6 +86,93 @@
               "application/json": {
                 "schema": {
                   "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/ard.json": {
+      "get": {
+        "operationId": "getARDcatalog",
+        "summary": "ARD catalog",
+        "responses": {
+          "200": {
+            "description": "ARD catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "entries"
+                  ],
+                  "properties": {
+                    "entries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/ai-catalog.json": {
+      "get": {
+        "operationId": "getAIcatalog",
+        "summary": "AI catalog",
+        "responses": {
+          "200": {
+            "description": "AI catalog",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "entries"
+                  ],
+                  "properties": {
+                    "entries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/agent-skills/index.json": {
+      "get": {
+        "operationId": "getSkillsindex",
+        "summary": "Skills index",
+        "responses": {
+          "200": {
+            "description": "Skills index",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "skills"
+                  ],
+                  "properties": {
+                    "skills": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
                 }
               }
             }
