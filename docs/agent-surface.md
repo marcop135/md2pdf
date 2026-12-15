@@ -28,6 +28,8 @@ Available once the app has mounted. Each method throws until then.
 | `exportPdf()` | Runs `prepareExport()`, then `window.print()`. |
 | `reportSkill(skill, outcome)` | Optional aggregate count for `import`, `preflight` or `export`. Accepts only `success`, `pending`, `failure` or `dialog`. |
 
+With Playwright, use `await page.evaluate(() => window.md2pdf.exportPdf())` for the print dialog. For direct output, await `prepareExport()` in the page, then use `await page.context().newCDPSession(page)` in Chromium and send `Page.printToPDF` with `printBackground` and `preferCSSPageSize` set to true.
+
 Matomo counts reported outcomes, not unique agents or confirmed saves. A dialog can be cancelled. The editor sends a fixed title and URL without a referrer or cookies. Local builds, offline sessions, Do Not Track and Global Privacy Control skip editor analytics.
 
 Source: [`src/App/Lib/agentBridge.js`](../src/App/Lib/agentBridge.js), registered from [`src/App/Components/Header/index.js`](../src/App/Components/Header/index.js).
@@ -53,7 +55,7 @@ Source: [`src/App/Lib/agentBridge.js`](../src/App/Lib/agentBridge.js), registere
 
 These privacy choices keep some agent-readiness checks failing on purpose:
 
-- `robots.txt` blocks AI training and search crawlers from the app UI.
+- ChatGPT-User, Claude-User and Perplexity-User can read discovery files. The editor remains disallowed for these clients and for search and training crawlers.
 - There is no REST conversion API, hosted MCP server or WebMCP.
 - The homepage is a JavaScript app shell, not a static article.
 

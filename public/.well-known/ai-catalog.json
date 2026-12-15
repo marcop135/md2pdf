@@ -5,7 +5,7 @@
       "displayName": "llms.txt",
       "type": "text/plain",
       "url": "https://md2pdf.marcopontili.com/llms.txt",
-      "description": "Site map, when-to-use notes, and Playwriter control overview for Markdown to PDF.",
+      "description": "Site map, when-to-use notes, and browser control overview for Markdown to PDF.",
       "representativeQueries": [
         "How should an agent use md2pdf.marcopontili.com?",
         "When should I convert Markdown to PDF in the browser?"
@@ -41,7 +41,7 @@
       "description": "Inventory of agent discovery files and the window.md2pdf control contract.",
       "representativeQueries": [
         "Where is the md2pdf agent portal?",
-        "How do I drive Markdown to PDF from Playwriter?"
+        "How do I drive Markdown to PDF with a browser driver?"
       ]
     },
     {
@@ -49,7 +49,7 @@
       "displayName": "Agent skills index",
       "type": "application/json",
       "url": "https://md2pdf.marcopontili.com/.well-known/agent-skills/index.json",
-      "description": "Published skills for coding agents, including the Playwriter export workflow.",
+      "description": "Import, preflight and export workflows for browser agents.",
       "representativeQueries": [
         "What agent skills does md2pdf publish?",
         "How do I export a PDF from md2pdf with Playwriter?"

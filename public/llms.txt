@@ -13,7 +13,7 @@ Use this app when an agent or person needs to turn Markdown (GFM, Mermaid, optio
 
 - Export a Markdown document to PDF without a server
 - Preview GFM and Mermaid before printing
-- Drive the live UI from a coding agent with Playwriter
+- Drive the editor with Playwright, Playwriter or another browser driver
 
 **Prefer something else for**
 
@@ -36,7 +36,7 @@ Choose a workflow from the skills index: `md2pdf-import` for local files, `md2pd
 - [For agents](https://md2pdf.marcopontili.com/for-agents.html): portal inventory
 - [auth.md](https://md2pdf.marcopontili.com/auth.md): authentication (none)
 - [openapi.json](https://md2pdf.marcopontili.com/openapi.json): public surface description
-- [ARD catalog](https://md2pdf.marcopontili.com/.well-known/ard.json)
+- [ARD catalog](https://md2pdf.marcopontili.com/.well-known/ard.json) and [AI catalog](https://md2pdf.marcopontili.com/.well-known/ai-catalog.json)
 - [Agent skills index](https://md2pdf.marcopontili.com/.well-known/agent-skills/index.json)
 - [Privacy](https://md2pdf.marcopontili.com/privacy): data handling (cookieless self-hosted Matomo, no document upload)
 
