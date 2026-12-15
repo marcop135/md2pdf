@@ -24,7 +24,7 @@ Available once the app has mounted. Each method throws until then.
 | --- | --- |
 | `getMarkdown()` | Returns the editor text. |
 | `setMarkdown(string)` | Replaces the editor text, up to 2 MB of UTF-8. |
-| `prepareExport()` | Waits two animation frames and for Mermaid diagrams, then sets the PDF filename from the first heading. |
+| `prepareExport()` | Waits for the current preview and Mermaid diagrams, then suggests a filename from the first rendered heading. |
 | `exportPdf()` | Runs `prepareExport()`, then `window.print()`. |
 | `reportSkill(skill, outcome)` | Optional aggregate count for `import`, `preflight` or `export`. Accepts only `success`, `pending`, `failure` or `dialog`. |
 

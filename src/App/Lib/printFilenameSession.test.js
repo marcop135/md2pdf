@@ -2,6 +2,7 @@ import { describe, expect, test, vi, beforeEach, afterEach } from 'vitest';
 import {
   beginPrintFilenameSession,
   endPrintFilenameSession,
+  markPrinting,
 } from './printFilenameSession.js';
 import { DEFAULT_TITLE } from './printTitle.js';
 
@@ -79,19 +80,26 @@ describe('printFilenameSession', () => {
     expect(document.title).toBe(DEFAULT_TITLE);
   });
 
-  test('restore fires on focus', () => {
+  test('focus does not discard the filename while saving', () => {
     beginPrintFilenameSession('On Focus');
     window.dispatchEvent(new Event('focus'));
+    expect(document.title).toBe('On Focus');
+    window.dispatchEvent(new Event('pointerdown'));
     expect(document.title).toBe(DEFAULT_TITLE);
   });
 
-  test('restore fires when tab becomes visible', () => {
+  test('a visible print sheet can stay open beyond the preparation timer', () => {
+    vi.useFakeTimers();
     Object.defineProperty(document, 'visibilityState', {
       configurable: true,
       get: () => 'visible',
     });
     beginPrintFilenameSession('Visible');
+    markPrinting();
+    vi.advanceTimersByTime(60_000);
     document.dispatchEvent(new Event('visibilitychange'));
+    expect(document.title).toBe('Visible');
+    window.dispatchEvent(new Event('afterprint'));
     expect(document.title).toBe(DEFAULT_TITLE);
   });
 

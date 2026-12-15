@@ -73,7 +73,7 @@ Then replace the editor, unless this pass is the open draft. Stop when `setMarkd
 playwriter -s SESSION_ID --timeout 30000 -e "console.log(await page.evaluate((m) => window.md2pdf.setMarkdown(m), state.markdown));"
 ```
 
-3. Settle the preview and read the PDF name in the same `page.evaluate` as `prepareExport`. A later focus change, a visible `visibilitychange`, or the 30s timer restores the title `Markdown to PDF`, so do not read `document.title` again.
+3. Read the PDF name in the same `page.evaluate` as `prepareExport`. The next editor interaction, `afterprint` or a 30-second preparation timeout can restore the title `Markdown to PDF`. Use the captured name.
 
 ```bash
 playwriter -s SESSION_ID --timeout 30000 -e "state.export = await page.evaluate(async () => { await window.md2pdf.prepareExport(); return { title: document.title, failed: document.querySelectorAll('pre code.language-mermaid').length, loading: document.querySelectorAll('.mermaid-loading').length }; }); console.log(state.export.failed, state.export.loading);"

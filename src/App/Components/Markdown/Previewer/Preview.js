@@ -5,6 +5,7 @@ import rehypeRaw from 'rehype-raw';
 import rehypeSanitize, { defaultSchema } from 'rehype-sanitize';
 import remarkGfm from 'remark-gfm';
 import Mermaid from './Mermaid.jsx';
+import { commitPreview } from '../../../Lib/printTitle.js';
 
 const layoutTags = [
   'table',
@@ -185,6 +186,8 @@ const Preview = ({ source, children }) => {
       : typeof children === 'string'
         ? children
         : '';
+
+  React.useLayoutEffect(() => commitPreview(markdownSource), [markdownSource]);
 
   return (
     <ReactMarkdown
