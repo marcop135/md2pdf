@@ -27,11 +27,11 @@ The session:
 1. Sets `document.title` and the `<title>` element to the heading.
 2. Installs a `MutationObserver` on `<title>` so React or other code cannot reset the title before the browser reads it (Chromium async read pattern; see [Print.js #724](https://github.com/crabbly/Print.js/pull/724)).
 3. Optionally rewrites the URL to `/${slug}` via `toFilenameSlug()` in [`printTitle.js`](../src/App/Lib/printTitle.js) for Firefox Android path-based naming.
-4. Restores title and URL on `afterprint`, `window` `focus`, `visibilitychange` (visible), or a 30s safety timeout.
+4. Restores the title and URL on `afterprint` or the next pointer or keyboard interaction in the editor. Preparation alone expires after 30 seconds. Printing cancels that timer. Focus and visibility changes do not end a session.
 
 **Never** reset `document.title` or the URL synchronously after `window.print()` on mobile.
 
-Heading text is parsed by `extractHeading()` in [`printTitle.js`](../src/App/Lib/printTitle.js).
+Export waits for the current Markdown preview to commit before reading the first rendered heading. This preserves Unicode, decodes entities and skips code blocks. Ctrl/Cmd+P waits if the preview is behind. The browser print menu uses the preview already on screen because `beforeprint` is synchronous.
 
 ## Regression history
 

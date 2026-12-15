@@ -19,6 +19,7 @@
 
 ### Fixed
 
+- Use the first rendered heading for [PDF filenames](docs/print-filename.md) and keep it available while the print dialog is open ([#190](https://github.com/marcop135/md2pdf/issues/190)).
 - Prevent [agent exports](.claude/skills/md2pdf-export/SKILL.md) from replacing open drafts or overwriting PDFs with the same name ([#189](https://github.com/marcop135/md2pdf/pull/189), [#185](https://github.com/marcop135/md2pdf/issues/185)).
 
 ### Security
