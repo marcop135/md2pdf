@@ -25,11 +25,18 @@ const page = await context.newPage();
 await page.goto(appURL);
 if (new URL(page.url()).origin !== new URL(appURL).origin)
   throw new Error('Unexpected app origin');
-await page.waitForFunction(() => !!window.md2pdf);
-await page.evaluate(() => window.md2pdf.setMarkdown(''));
-await page.waitForFunction(() => window.md2pdf.getMarkdown() === '');
-await page.locator('input#mdFile').setInputFiles(sourcePath);
-await page.waitForFunction(() => window.md2pdf.getMarkdown().length > 0);
+let outcome = 'failure';
+try {
+  await page.waitForFunction(() => !!window.md2pdf);
+  await page.evaluate(() => window.md2pdf.setMarkdown(''));
+  await page.waitForFunction(() => window.md2pdf.getMarkdown() === '');
+  await page.locator('input#mdFile').setInputFiles(sourcePath);
+  await page.waitForFunction(() => window.md2pdf.getMarkdown().length > 0);
+  outcome = 'success';
+} finally {
+  await page.evaluate(result => window.md2pdf?.reportSkill?.('import', result), outcome)
+    .catch(() => {});
+}
 ```
 
 On a read error or timeout, report the failure without logging source text.

@@ -10,6 +10,7 @@
 ### Added
 
 - Add [agent skills](docs/agent-surface.md#skills) to import files in a new tab and check diagrams and images before printing ([#189](https://github.com/marcop135/md2pdf/pull/189), [#185](https://github.com/marcop135/md2pdf/issues/185)).
+- Count skill outcomes in Matomo without collecting document content or error messages ([#187](https://github.com/marcop135/md2pdf/issues/187)).
 
 ### Fixed
 

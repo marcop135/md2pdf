@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { APP_EVENTS, trackAppEvent, trackEditorView } from './analytics.js';
+import { APP_EVENTS, trackAppEvent, trackEditorView, trackSkill } from './analytics.js';
 
 beforeEach(() => {
   vi.stubGlobal('location', new URL('https://md2pdf.marcopontili.com/Private-Heading'));
@@ -12,7 +12,8 @@ test('page views and events use only fixed editor metadata during print', () => 
   trackEditorView();
   trackAppEvent(APP_EVENTS.export);
   trackAppEvent(APP_EVENTS.import);
-  expect(fetch).toHaveBeenCalledTimes(3);
+  trackSkill('preflight', 'failure');
+  expect(fetch).toHaveBeenCalledTimes(4);
   for (const [url, options] of fetch.mock.calls) {
     expect(url).toBe('https://mt.marcopontili.com/m/');
     expect(options.credentials).toBe('omit');
@@ -22,9 +23,14 @@ test('page views and events use only fixed editor metadata during print', () => 
     expect(options.body.get('action_name')).toBe('Markdown to PDF');
     expect(options.body.toString()).not.toContain('Private');
   }
+  expect(Object.fromEntries(fetch.mock.calls[3][1].body)).toMatchObject({
+    e_c: 'Skill', e_a: 'preflight', e_n: 'failure',
+  });
 });
 
 test('rejects arbitrary event fields', () => {
+  trackSkill('export', 'Private error');
+  trackSkill('Private document', 'success');
   trackAppEvent('Private heading');
   expect(fetch).not.toHaveBeenCalled();
 });
@@ -33,6 +39,7 @@ test.each([{ doNotTrack: '1' }, { globalPrivacyControl: true }, { onLine: false 
   'skips tracking for %o', preferences => {
     vi.stubGlobal('navigator', preferences);
     trackEditorView();
+    trackSkill('import', 'success');
     expect(fetch).not.toHaveBeenCalled();
   },
 );
