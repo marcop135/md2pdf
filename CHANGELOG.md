@@ -5,6 +5,16 @@
 - **Length:** Keep each bullet on one line, max 120 characters (link URLs do not count toward the cap, only the visible text does).
 - **Links:** Add inline markdown links for related PRs, docs, and external references when they help the reader.
 
+## [Unreleased]
+
+### Added
+
+- Add [agent skills](docs/agent-surface.md#skills) to import files in a new tab and check diagrams and images before printing ([#185](https://github.com/marcop135/md2pdf/issues/185)).
+
+### Fixed
+
+- Keep open drafts intact and save same-name PDFs separately in the [export skill](.claude/skills/md2pdf-export/SKILL.md) ([#185](https://github.com/marcop135/md2pdf/issues/185)).
+
 ## [2.20.2] - 2026-12-14
 
 ### Changed

@@ -28,21 +28,24 @@ const assert = (ok, msg) => {
   if (!ok) failures.push(msg);
 };
 
-const skillRel = [
-  '.claude/skills/md2pdf-export/SKILL.md',
-  '.agents/skills/md2pdf-export/SKILL.md',
-];
-const skillBodies = skillRel.map((rel) => {
-  const path = join(root, rel);
-  const present = existsSync(path);
-  assert(present, `missing ${rel}`);
-  return present ? readFileSync(path) : null;
-});
-if (skillBodies[0] && skillBodies[1]) {
-  assert(
-    skillBodies[0].equals(skillBodies[1]),
-    'md2pdf-export SKILL.md copies differ',
-  );
+const { skills } = JSON.parse(
+  readFileSync(join(root, 'public/.well-known/agent-skills/index.json'), 'utf8'),
+);
+const guide = readFileSync(join(root, 'docs/agent-surface.md'), 'utf8');
+const names = new Set(skills.map(({ name }) => name));
+assert(names.size === skills.length, 'duplicate skill name');
+for (const name of ['md2pdf-import', 'md2pdf-preflight', 'md2pdf-export']) {
+  assert(names.has(name), `missing skill: ${name}`);
+}
+for (const { name, url } of skills) {
+  const rel = `.claude/skills/${name}/SKILL.md`;
+  const body = readFileSync(join(root, rel), 'utf8');
+  assert(body.split(/\r?\n/)[1] === `name: ${name}`, `wrong name in ${rel}`);
+  assert(guide.includes(`(../${rel})`), `undocumented skill: ${name}`);
+  assert(url === `https://raw.githubusercontent.com/marcop135/md2pdf/main/${rel}`,
+    `wrong skill URL: ${name}`);
+  assert(body === readFileSync(join(root, '.agents/skills', name, 'SKILL.md'), 'utf8'),
+    `${name} SKILL.md copies differ`);
 }
 
 const baseArg = process.argv[2];

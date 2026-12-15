@@ -3,6 +3,16 @@
   "description": "Published agent skills for Markdown to PDF (browser-only conversion).",
   "skills": [
     {
+      "name": "md2pdf-import",
+      "description": "Open a local Markdown or Mermaid file in a new preview without replacing an existing draft.",
+      "url": "https://raw.githubusercontent.com/marcop135/md2pdf/main/.claude/skills/md2pdf-import/SKILL.md"
+    },
+    {
+      "name": "md2pdf-preflight",
+      "description": "Check the current preview for failed or pending diagrams and images without printing.",
+      "url": "https://raw.githubusercontent.com/marcop135/md2pdf/main/.claude/skills/md2pdf-preflight/SKILL.md"
+    },
+    {
       "name": "md2pdf-export",
       "description": "Drive the live Markdown to PDF app with Playwriter: set markdown, wait for preview, export PDF via CDP printToPDF.",
       "url": "https://raw.githubusercontent.com/marcop135/md2pdf/main/.claude/skills/md2pdf-export/SKILL.md"
