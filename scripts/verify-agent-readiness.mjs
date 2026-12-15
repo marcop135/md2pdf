@@ -32,6 +32,30 @@ const { skills } = JSON.parse(
   readFileSync(join(root, 'public/.well-known/agent-skills/index.json'), 'utf8'),
 );
 const guide = readFileSync(join(root, 'docs/agent-surface.md'), 'utf8');
+const readPublic = (file) => readFileSync(join(root, 'public', file), 'utf8');
+const portal = readPublic('for-agents.html');
+const paths = JSON.parse(readPublic('openapi.json')).paths;
+const catalog = readPublic('.well-known/ard.json');
+assert(catalog === readPublic('.well-known/ai-catalog.json'), 'catalog mismatch');
+const entries = JSON.parse(catalog).entries.map(({ url }) => new URL(url).pathname);
+const robots = readPublic('robots.txt').split(/\r?\n\r?\n/);
+const discovery = robots.find(group => group.includes('User-agent: ChatGPT-User')) || '';
+for (const client of ['ChatGPT-User', 'Claude-User', 'Perplexity-User']) {
+  assert(discovery.includes(`User-agent: ${client}`), `missing rules for ${client}`);
+}
+assert(/^Disallow: \/$/m.test(discovery), 'editor must stay disallowed');
+for (const file of requiredFiles) {
+  const path = '/' + file;
+  assert(paths[path]?.get, `missing OpenAPI GET ${path}`);
+  if (!file.endsWith('catalog.json') && !file.endsWith('ard.json')) {
+    assert(entries.includes(path), `missing catalog entry ${path}`);
+  }
+  const allow = file.endsWith('index.json') ? '/.well-known/agent-skills/' : path;
+  assert(discovery.split(/\r?\n/).includes('Allow: ' + allow), `blocked ${path}`);
+  for (const page of ['llms.txt', 'auth.md', 'for-agents.html']) {
+    if (page !== file) assert(readPublic(page).includes(path), `${page} missing ${path}`);
+  }
+}
 const names = new Set(skills.map(({ name }) => name));
 assert(names.size === skills.length, 'duplicate skill name');
 for (const name of ['md2pdf-import', 'md2pdf-preflight', 'md2pdf-export']) {
@@ -39,6 +63,8 @@ for (const name of ['md2pdf-import', 'md2pdf-preflight', 'md2pdf-export']) {
 }
 for (const { name, url } of skills) {
   const rel = `.claude/skills/${name}/SKILL.md`;
+  assert(portal.includes(`href="https://github.com/marcop135/md2pdf/blob/main/${rel}"`),
+    `portal missing ${name}`);
   const body = readFileSync(join(root, rel), 'utf8');
   assert(body.split(/\r?\n/)[1] === `name: ${name}`, `wrong name in ${rel}`);
   assert(guide.includes(`(../${rel})`), `undocumented skill: ${name}`);

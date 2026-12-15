@@ -12,6 +12,11 @@
 - Add [agent skills](docs/agent-surface.md#skills) to import files in a new tab and check diagrams and images before printing ([#189](https://github.com/marcop135/md2pdf/pull/189), [#185](https://github.com/marcop135/md2pdf/issues/185)).
 - Count skill outcomes in Matomo without collecting document content or error messages ([#187](https://github.com/marcop135/md2pdf/issues/187)).
 
+### Changed
+
+- Allow user-directed AI assistants to read discovery files while keeping the editor off limits to crawlers ([#188](https://github.com/marcop135/md2pdf/issues/188)).
+- Simplify [For agents](public/for-agents.html) with a quick start, skill links and examples for browser automation ([#188](https://github.com/marcop135/md2pdf/issues/188)).
+
 ### Fixed
 
 - Prevent [agent exports](.claude/skills/md2pdf-export/SKILL.md) from replacing open drafts or overwriting PDFs with the same name ([#189](https://github.com/marcop135/md2pdf/pull/189), [#185](https://github.com/marcop135/md2pdf/issues/185)).

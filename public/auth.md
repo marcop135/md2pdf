@@ -7,6 +7,6 @@ Markdown to PDF does **not** require authentication.
 - No OAuth or OpenID Connect
 - No hosted MCP server
 
-The product is a client-only Progressive Web App. Markdown stays in the browser session. Agents drive the live UI with Playwriter and `window.md2pdf` (see `/llms.txt` and `/for-agents.html`).
+Use Playwright, Playwriter or another browser driver to call `window.md2pdf` in the editor. See [the quick start](/for-agents.html), [browser instructions](/llms.txt) and [skills index](/.well-known/agent-skills/index.json).
 
-There is no remote conversion endpoint to authorize.
+The [OpenAPI document](/openapi.json) describes public GET requests, not a conversion endpoint. The [ARD catalog](/.well-known/ard.json) and [AI catalog](/.well-known/ai-catalog.json) list the same resources.
