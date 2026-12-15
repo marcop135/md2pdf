@@ -5,26 +5,26 @@
 - **Length:** Keep each bullet on one line, max 120 characters (link URLs do not count toward the cap, only the visible text does).
 - **Links:** Add inline markdown links for related PRs, docs, and external references when they help the reader.
 
-## [Unreleased]
+## [2.21.0] - 2026-12-15
 
 ### Added
 
 - Add [agent skills](docs/agent-surface.md#skills) to import files in a new tab and check diagrams and images before printing ([#189](https://github.com/marcop135/md2pdf/pull/189), [#185](https://github.com/marcop135/md2pdf/issues/185)).
-- Count skill outcomes in Matomo without collecting document content or error messages ([#187](https://github.com/marcop135/md2pdf/issues/187)).
+- Count skill outcomes in Matomo without collecting document content or error messages ([#192](https://github.com/marcop135/md2pdf/pull/192), [#187](https://github.com/marcop135/md2pdf/issues/187)).
 
 ### Changed
 
-- Allow user-directed AI assistants to read discovery files while keeping the editor off limits to crawlers ([#188](https://github.com/marcop135/md2pdf/issues/188)).
-- Simplify [For agents](public/for-agents.html) with a quick start, skill links and examples for browser automation ([#188](https://github.com/marcop135/md2pdf/issues/188)).
+- Allow user-directed AI assistants to read discovery files while keeping the editor off limits to crawlers ([#193](https://github.com/marcop135/md2pdf/pull/193), [#188](https://github.com/marcop135/md2pdf/issues/188)).
+- Simplify [For agents](public/for-agents.html) with a quick start, skill links and examples for browser automation ([#193](https://github.com/marcop135/md2pdf/pull/193), [#188](https://github.com/marcop135/md2pdf/issues/188)).
 
 ### Fixed
 
-- Use the first rendered heading for [PDF filenames](docs/print-filename.md) and keep it available while the print dialog is open ([#190](https://github.com/marcop135/md2pdf/issues/190)).
+- Use the first rendered heading for [PDF filenames](docs/print-filename.md) and keep it available while the print dialog is open ([#194](https://github.com/marcop135/md2pdf/pull/194), [#190](https://github.com/marcop135/md2pdf/issues/190)).
 - Prevent [agent exports](.claude/skills/md2pdf-export/SKILL.md) from replacing open drafts or overwriting PDFs with the same name ([#189](https://github.com/marcop135/md2pdf/pull/189), [#185](https://github.com/marcop135/md2pdf/issues/185)).
 
 ### Security
 
-- Keep document headings, temporary print URLs and referrers out of editor analytics ([#186](https://github.com/marcop135/md2pdf/issues/186)).
+- Keep document headings, temporary print URLs and referrers out of editor analytics ([#191](https://github.com/marcop135/md2pdf/pull/191), [#186](https://github.com/marcop135/md2pdf/issues/186)).
 
 ## [2.20.2] - 2026-12-14
 
