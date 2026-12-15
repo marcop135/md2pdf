@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import 'normalize.css';
 import './styles.css';
 import App from './App';
+import { trackEditorView } from './App/Lib/analytics.js';
 import * as serviceWorkerRegistration from './serviceWorkerRegistration';
 const rootElement = document.getElementById('root');
 
@@ -15,5 +16,6 @@ window.addEventListener('beforeunload', (e) => {
 });
 
 const root = createRoot(rootElement);
+trackEditorView();
 root.render(React.createElement(App));
 serviceWorkerRegistration.register().catch(() => {});
