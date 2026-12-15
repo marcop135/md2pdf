@@ -32,3 +32,9 @@ export const trackEditorView = () => send();
 export function trackAppEvent(name) {
   if (Object.values(APP_EVENTS).includes(name)) send({ e_c: 'App', e_a: name });
 }
+
+export function trackSkill(skill, outcome) {
+  if (!['import', 'preflight', 'export'].includes(skill)) return;
+  if (!['success', 'failure', 'pending', 'dialog'].includes(outcome)) return;
+  send({ e_c: 'Skill', e_a: skill, e_n: outcome });
+}

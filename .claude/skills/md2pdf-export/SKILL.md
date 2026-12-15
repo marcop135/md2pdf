@@ -76,10 +76,10 @@ playwriter -s SESSION_ID --timeout 30000 -e "console.log(await page.evaluate((m)
 3. Settle the preview and read the PDF name in the same `page.evaluate` as `prepareExport`. A later focus change, a visible `visibilitychange`, or the 30s timer restores the title `Markdown to PDF`, so do not read `document.title` again.
 
 ```bash
-playwriter -s SESSION_ID --timeout 30000 -e "state.export = await page.evaluate(async () => { await window.md2pdf.prepareExport(); return { title: document.title, failed: document.querySelectorAll('pre code.language-mermaid').length, loading: document.querySelectorAll('.mermaid-loading').length }; }); console.log(JSON.stringify(state.export));"
+playwriter -s SESSION_ID --timeout 30000 -e "state.export = await page.evaluate(async () => { await window.md2pdf.prepareExport(); return { title: document.title, failed: document.querySelectorAll('pre code.language-mermaid').length, loading: document.querySelectorAll('.mermaid-loading').length }; }); console.log(state.export.failed, state.export.loading);"
 ```
 
-`failed` counts `pre code.language-mermaid` (a diagram that did not render). `loading` counts `.mermaid-loading`. Ignore the SVG count. If either count is above zero, run this evaluate once more. If either count is still above zero, stop before print and report both counts.
+`failed` counts `pre code.language-mermaid` (a diagram that did not render). `loading` counts `.mermaid-loading`. Ignore the SVG count. If either count is above zero, run this evaluate once more. If either count is still above zero, stop before print, call `await page.evaluate(() => window.md2pdf.reportSkill?.('export', 'failure'))` and report both counts.
 
 4. Write the PDF. `printToPDF` is the next call after the evaluate that returned the title. `Markdown to PDF` means there was no heading: use `md2pdf-export.pdf`. Any other title is already safe as a basename.
 
@@ -87,16 +87,23 @@ playwriter -s SESSION_ID --timeout 30000 -e "state.export = await page.evaluate(
 const fs = await import('node:fs');
 const path = await import('node:path');
 const os = await import('node:os');
-const cdp = await getCDPSession({ page });
-const { data } = await cdp.send('Page.printToPDF', {
-  printBackground: true,
-  preferCSSPageSize: true,
-});
-const base = state.export.title === 'Markdown to PDF' ? 'md2pdf-export' : state.export.title;
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'md2pdf-'));
-const out = path.join(dir, path.basename(base) + '.pdf');
-fs.writeFileSync(out, Buffer.from(data, 'base64'), { flag: 'wx', mode: 0o600 });
-console.log(out);
+let outcome = 'failure';
+try {
+  const cdp = await getCDPSession({ page });
+  const { data } = await cdp.send('Page.printToPDF', {
+    printBackground: true,
+    preferCSSPageSize: true,
+  });
+  const base = state.export.title === 'Markdown to PDF' ? 'md2pdf-export' : state.export.title;
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'md2pdf-'));
+  const out = path.join(dir, path.basename(base) + '.pdf');
+  fs.writeFileSync(out, Buffer.from(data, 'base64'), { flag: 'wx', mode: 0o600 });
+  console.log(out);
+  outcome = 'success';
+} finally {
+  await page.evaluate(result => window.md2pdf?.reportSkill?.('export', result), outcome)
+    .catch(() => {});
+}
 ```
 
 The calling agent moves the file when the user names a destination.
@@ -106,7 +113,7 @@ The calling agent moves the file when the user names a destination.
 6. Fallback when CDP print is unavailable: the system print dialog. This step does not return the heading to the caller.
 
 ```bash
-playwriter -s SESSION_ID --timeout 30000 -e "await page.evaluate(() => window.md2pdf.exportPdf());"
+playwriter -s SESSION_ID --timeout 30000 -e "await page.evaluate(async () => { const api = window.md2pdf; try { await api.exportPdf(); api.reportSkill?.('export', 'dialog'); } catch (error) { api.reportSkill?.('export', 'failure'); throw error; } });"
 ```
 
 Or click `getByRole('button', { name: 'Export to .pdf' })`.

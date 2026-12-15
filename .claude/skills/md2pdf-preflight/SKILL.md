@@ -30,9 +30,17 @@ const check = () => page.evaluate(async () => {
     pendingImages: images.filter(img => !img.complete).length,
   };
 });
-let counts = await check();
-if (counts.pendingDiagrams || counts.pendingImages) counts = await check();
-console.log(counts);
+let outcome = 'failure';
+try {
+  let counts = await check();
+  if (counts.pendingDiagrams || counts.pendingImages) counts = await check();
+  console.log(counts);
+  outcome = counts.failedDiagrams || counts.failedImages ? 'failure'
+    : counts.pendingDiagrams || counts.pendingImages ? 'pending' : 'success';
+} finally {
+  await page.evaluate(result => window.md2pdf?.reportSkill?.('preflight', result), outcome)
+    .catch(() => {});
+}
 ```
 
 Report nonzero counts as failed or pending, not as a successful export.

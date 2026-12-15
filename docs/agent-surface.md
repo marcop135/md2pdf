@@ -26,6 +26,9 @@ Available once the app has mounted. Each method throws until then.
 | `setMarkdown(string)` | Replaces the editor text, up to 2 MB of UTF-8. |
 | `prepareExport()` | Waits two animation frames and for Mermaid diagrams, then sets the PDF filename from the first heading. |
 | `exportPdf()` | Runs `prepareExport()`, then `window.print()`. |
+| `reportSkill(skill, outcome)` | Optional aggregate count for `import`, `preflight` or `export`. Accepts only `success`, `pending`, `failure` or `dialog`. |
+
+Matomo counts reported outcomes, not unique agents or confirmed saves. A dialog can be cancelled. The editor sends a fixed title and URL without a referrer or cookies. Local builds, offline sessions, Do Not Track and Global Privacy Control skip editor analytics.
 
 Source: [`src/App/Lib/agentBridge.js`](../src/App/Lib/agentBridge.js), registered from [`src/App/Components/Header/index.js`](../src/App/Components/Header/index.js).
 
