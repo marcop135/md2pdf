@@ -5,6 +5,17 @@
 - **Length:** Keep each bullet on one line, max 120 characters (link URLs do not count toward the cap, only the visible text does).
 - **Links:** Add inline markdown links for related PRs, docs, and external references when they help the reader.
 
+## [Unreleased]
+
+### Changed
+
+- Update CodeMirror view to 6.44.5, react-codemirror to 4.25.21 and Vite to 8.4.6 ([#197](https://github.com/marcop135/md2pdf/issues/197)).
+- Update Playwright to 1.66.1 and setup-node to 7.2.0 ([#197](https://github.com/marcop135/md2pdf/issues/197)).
+
+### Security
+
+- Update glob and minimatch in the service worker build to clear audit advisories ([#197](https://github.com/marcop135/md2pdf/issues/197)).
+
 ## [2.21.1] - 2026-12-21
 
 ### Changed
